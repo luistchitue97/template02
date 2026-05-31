@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Venture-dark defaults: electric lime on a charcoal canvas. The
+     CustomizeProvider rewrites these at runtime when the user picks a
+     different theme. */
+  --accent-rgb: 198 242 78;
+  --bg-rgb: 14 15 18;
+  --bg-50-rgb: 23 25 30;
+  --ink-rgb: 236 238 233;
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+
+  /* Typography scale multipliers — overridden at runtime by CustomizeProvider.
+     Used inside text-[calc(Npx*var(--scale-X))] Tailwind arbitrary values
+     so each text category can be independently sized. */
+  --scale-display: 1;
+  --scale-title: 1;
+  --scale-subtitle: 1;
+  --scale-body: 1;
+  --scale-label: 1;
+}
+
+html,
+body {
+  height: 100%;
+  background: rgb(var(--bg-rgb));
+  color: rgb(var(--ink-rgb));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb));
+  color: rgb(var(--bg-rgb));
+}
+
+/* Grotesk display — headlines, big numerals. */
+.display {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+/* Monospaced micro-labels, kickers, counters, tags. */
+.mono {
+  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-feature-settings: "ss01";
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline ruling reused from the deck primitives. */
+.deck-rule {
+  background-image: linear-gradient(to right, currentColor 50%, transparent 0);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+}
