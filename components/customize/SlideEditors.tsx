@@ -309,12 +309,9 @@ export function TractionEditor() {
           addLabel="Add metric"
           renderItem={(m, upd) => (
             <>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 <FieldLabel label="Label">
                   <TextField value={m.label} onChange={(v) => upd({ label: v })} />
-                </FieldLabel>
-                <FieldLabel label="Display value">
-                  <TextField value={m.value} onChange={(v) => upd({ value: v })} />
                 </FieldLabel>
                 <FieldLabel label="Target">
                   <TextField value={m.target} onChange={(v) => upd({ target: v })} />
@@ -381,14 +378,9 @@ export function BusinessModelEditor() {
           addLabel="Add metric"
           renderItem={(u, upd) => (
             <>
-              <div className="grid grid-cols-2 gap-3">
-                <FieldLabel label="Label">
-                  <TextField value={u.label} onChange={(v) => upd({ label: v })} />
-                </FieldLabel>
-                <FieldLabel label="Display value">
-                  <TextField value={u.value} onChange={(v) => upd({ value: v })} />
-                </FieldLabel>
-              </div>
+              <FieldLabel label="Label">
+                <TextField value={u.label} onChange={(v) => upd({ label: v })} />
+              </FieldLabel>
               <CountSpecEditor value={u.count} onChange={(count) => upd({ count })} />
             </>
           )}
@@ -618,13 +610,8 @@ export function AskEditor() {
         onAccent={(v) => set({ titleAccent: v })}
         onSubtitle={(v) => set({ subtitle: v })}
       />
-      <Row label="Raise figure" hint="Display text + the count-up spec for the big number.">
-        <div className="space-y-3">
-          <FieldLabel label="Display amount">
-            <TextField value={d.raiseAmount} onChange={(v) => set({ raiseAmount: v })} />
-          </FieldLabel>
-          <CountSpecEditor value={d.raiseCount} onChange={(raiseCount) => set({ raiseCount })} />
-        </div>
+      <Row label="Raise figure" hint="The count-up spec drives the big number, e.g. $ / 3.5 / M / 1 → $3.5M.">
+        <CountSpecEditor value={d.raiseCount} onChange={(raiseCount) => set({ raiseCount })} />
       </Row>
       <Row label="Use of funds" hint="% values drive the allocation bar; color is a Tailwind bg-* class.">
         <ListEditor

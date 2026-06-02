@@ -3,7 +3,11 @@
 import { Slide, SlideFit, useSlideIntro } from "@/components/deck";
 import { useCustomize } from "@/components/customize/CustomizeProvider";
 import { SlideHeader } from "@/components/ui/SlideHeader";
-import type { Tone } from "@/lib/customize";
+import type { CountSpec, Tone } from "@/lib/customize";
+
+function formatCount(c: CountSpec) {
+  return `${c.prefix ?? ""}${c.to.toFixed(c.decimals ?? 0)}${c.suffix ?? ""}`;
+}
 
 function Spark({ series, tone }: { series: number[]; tone: Tone }) {
   const w = 110;
@@ -84,7 +88,7 @@ function SlideContent() {
                   data-suffix={k.count.suffix ?? ""}
                   data-decimals={String(k.count.decimals ?? 0)}
                 >
-                  {k.value}
+                  {formatCount(k.count)}
                 </span>
                 <span className="mono text-[calc(13px*var(--scale-label))] tnum text-terracotta-300">{k.target}</span>
               </div>

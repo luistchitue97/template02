@@ -3,6 +3,11 @@
 import { Slide, SlideFit, useSlideIntro } from "@/components/deck";
 import { useCustomize } from "@/components/customize/CustomizeProvider";
 import { SlideHeader } from "@/components/ui/SlideHeader";
+import type { CountSpec } from "@/lib/customize";
+
+function formatCount(c: CountSpec) {
+  return `${c.prefix ?? ""}${c.to.toFixed(c.decimals ?? 0)}${c.suffix ?? ""}`;
+}
 
 export function AskSlide() {
   return (
@@ -39,7 +44,7 @@ function SlideContent() {
               data-decimals={String(data.raiseCount.decimals ?? 0)}
               className="display font-semibold text-terracotta-300 text-[calc(76px*var(--scale-display))] leading-none tnum"
             >
-              {data.raiseAmount}
+              {formatCount(data.raiseCount)}
             </div>
             <span data-anim className="mono mt-3 block text-[calc(12px*var(--scale-label))] uppercase tracking-[0.24em] text-ink/55">
               Use of funds
